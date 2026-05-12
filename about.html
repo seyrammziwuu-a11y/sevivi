@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Sevivi Juice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Page-specific overrides ── */
+    .page-hero {
+      position: relative;
+      height: 60vh;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a1e0a 0%, #1a3a0a 60%, #0a1e0a 100%);
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('bg.jpeg') center / cover no-repeat;
+      opacity: 0.18;
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 20px;
+    }
+
+    .page-hero-content .badge {
+      display: inline-block;
+      background: rgba(123,191,42,0.2);
+      border: 1px solid rgba(123,191,42,0.5);
+      color: #7bbf2a;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .page-hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .page-hero-content h1 span { color: #7bbf2a; }
+
+    .page-hero-content p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── Sections ── */
+    .about-section {
+      padding: 80px 5%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #7bbf2a;
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: #2d6a2d;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .section-body {
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 680px;
+    }
+
+    /* ── Story split ── */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 80px 5%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .story-img {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      aspect-ratio: 4/3;
+    }
+
+    .story-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── Values cards ── */
+    .values-section {
+      background: linear-gradient(135deg, #0a1e0a 0%, #1a3a0a 100%);
+      padding: 80px 5%;
+    }
+
+    .values-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .values-section .section-eyebrow { color: #7bbf2a; }
+    .values-section .section-heading { color: #fff; }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .value-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(123,191,42,0.2);
+      border-radius: 16px;
+      padding: 30px 24px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .value-card:hover {
+      transform: translateY(-6px);
+      background: rgba(123,191,42,0.1);
+    }
+
+    .value-icon {
+      font-size: 2.4rem;
+      margin-bottom: 14px;
+    }
+
+    .value-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .value-desc {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      background: #fff;
+      padding: 60px 5%;
+      border-bottom: 1px solid #eee;
+    }
+
+    .stats-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat-item .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #2d6a2d;
+      line-height: 1;
+    }
+
+    .stat-item .num span { color: #f07c1a; }
+
+    .stat-item .label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-top: 6px;
+    }
+
+    /* ── Team ── */
+    .team-section {
+      padding: 80px 5%;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .team-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px 20px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.07);
+      transition: transform 0.2s;
+    }
+
+    .team-card:hover { transform: translateY(-6px); }
+
+    .team-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7bbf2a, #f07c1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 14px;
+    }
+
+    .team-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #2d6a2d;
+      margin-bottom: 4px;
+    }
+
+    .team-role {
+      font-size: 0.82rem;
+      color: #f07c1a;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: linear-gradient(135deg, #7bbf2a 0%, #2d6a2d 100%);
+      padding: 80px 5%;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      color: rgba(255,255,255,0.85);
+      font-size: 1rem;
+      margin-bottom: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: #2d6a2d;
+      padding: 13px 32px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.7);
+      padding: 13px 32px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: #fff;
+    }
+
+    /* ── Divider ── */
+    .wave-divider {
+      height: 60px;
+      background: #fdf8ee;
+      clip-path: ellipse(55% 100% at 50% 0%);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .story-img { aspect-ratio: 16/9; }
+    }
+  </style>
+  <!-- Google Analytics Tracking Code -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4LS8WTLGCL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4LS8WTLGCL');
+  </script>
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <header class="navbar">
+    <a href="index.html" class="logo-wrap">
+      <span class="logo-text">Sevivi<span>Juice</span></span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li class="dropdown">
+          <button class="dropbtn">Products ▾</button>
+          <div class="dropdown-content">
+            <div class="section-label">Our Blends</div>
+            <a href="index.html#products">🍉 Watermelon & Ginger</a>
+            <a href="index.html#products">🍍 Pineapple, Cucumber & Ginger</a>
+            <a href="index.html#products">🥕 Carrot, Pineapple & Ginger</a>
+            <a href="index.html#products">🍓 Strawberry, Watermelon, Beetroot & Ginger</a>
+          </div>
+        </li>
+        <li class="dropdown">
+          <button class="dropbtn">CONTACT ▾</button>
+          <div class="dropdown-content">
+            <div class="section-label">Contact</div>
+            <a href="contact.html">📬 Contact Form</a>
+            <a href="tel:+233241783090">📞 0241 783 090</a>
+            <a href="https://wa.me/233241783090" target="_blank" rel="noopener">💬 WhatsApp Us</a>
+            <a href="mailto:sevivieateryandjuicebar@gmail.com">✉️ Email Us</a>
+          </div>
+        </li>
+        <!-- Auth injected by nav-auth.js -->
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ── HERO ── -->
+  <div class="page-hero" style="margin-top:75px;">
+    <div class="page-hero-content">
+      <div class="badge">🌿 Our Story</div>
+      <h1>Purely Natural,<br><span>Always Fresh</span></h1>
+      <p>From a simple passion for healthy living to Ghana's favourite organic juice brand — this is the Sevivi story.</p>
+    </div>
+  </div>
+
+  <!-- ── STATS BAR ── -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="num">100<span>%</span></div>
+        <div class="label">Organic Fruits</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">0<span>%</span></div>
+        <div class="label">Additives</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">4<span>+</span></div>
+        <div class="label">Unique Blends</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">2<span></span></div>
+        <div class="label">Cities — Accra & Ho</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">∞</div>
+        <div class="label">Happy Customers</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── OUR STORY ── -->
+  <div class="story-grid">
+    <div>
+      <div class="section-eyebrow">Who We Are</div>
+      <h2 class="section-heading">Born from a Love of<br>Real, Fresh Fruit</h2>
+      <p class="section-body">
+        Sevivi Juice started with one simple belief: that the best drink you can have is one made from real fruit — nothing added, nothing hidden. We set out to create juices that taste exactly like nature intended, bursting with flavour and packed with nutrients.
+      </p>
+      <br>
+      <p class="section-body">
+        Based in Accra and Ho, Ghana, we source the freshest local fruits and blend them fresh every day. No preservatives. No artificial colours. No sugar syrups. Just pure, honest juice.
+      </p>
+    </div>
+    <div class="story-img">
+      <img src="image1.jpeg" alt="Fresh organic fruits used by Sevivi Juice" loading="lazy">
+    </div>
+  </div>
+
+  <!-- ── MISSION ── -->
+  <div class="story-grid" style="background:#fff; padding-top:0; padding-bottom:80px;">
+    <div class="story-img">
+      <img src="image2.jpeg" alt="Sevivi Juice being prepared fresh" loading="lazy">
+    </div>
+    <div>
+      <div class="section-eyebrow">Our Mission</div>
+      <h2 class="section-heading">Making Healthy<br>the Easy Choice</h2>
+      <p class="section-body">
+        We believe healthy living shouldn't be complicated or expensive. Our mission is to make fresh, organic juice accessible to everyone in Ghana — a delicious, nutritious alternative to sugary drinks that your body will thank you for.
+      </p>
+      <br>
+      <p class="section-body">
+        Every bottle we produce is a commitment to quality, transparency, and your wellbeing. We never compromise on ingredients, and we never will.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── VALUES ── -->
+  <div class="values-section">
+    <div class="values-inner">
+      <div class="section-eyebrow">What We Stand For</div>
+      <h2 class="section-heading">Our Core Values</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🌿</div>
+          <div class="value-title">100% Organic</div>
+          <div class="value-desc">We use only naturally grown fruits, free from pesticides and chemical treatments.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🚫</div>
+          <div class="value-title">No Additives</div>
+          <div class="value-desc">Zero preservatives, zero artificial flavours, zero added sugar. What you see is what you get.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⚡</div>
+          <div class="value-title">Made Fresh Daily</div>
+          <div class="value-desc">Every blend is prepared fresh each day to lock in maximum nutrients and flavour.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <div class="value-title">Community First</div>
+          <div class="value-desc">We partner with local Ghanaian farmers, supporting our communities while delivering the best produce.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">♻️</div>
+          <div class="value-title">Sustainability</div>
+          <div class="value-desc">We are committed to eco-friendly packaging and reducing our environmental footprint.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">💚</div>
+          <div class="value-title">Your Health</div>
+          <div class="value-desc">Everything we do is guided by one goal — helping you live a healthier, happier life.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PROCESS ── -->
+  <div class="about-section">
+    <div style="text-align:center; margin-bottom:50px;">
+      <div class="section-eyebrow">How We Do It</div>
+      <h2 class="section-heading" style="margin:0 auto;">From Farm to Your Glass</h2>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:30px; text-align:center;">
+      <div>
+        <div style="font-size:3rem; margin-bottom:12px;">🌾</div>
+        <h3 style="font-family:'Playfair Display',serif; color:#2d6a2d; margin-bottom:8px;">1. Source</h3>
+        <p style="color:#777; font-size:0.9rem; line-height:1.7;">We hand-pick the freshest organic fruits from trusted local Ghanaian farmers every morning.</p>
+      </div>
+      <div>
+        <div style="font-size:3rem; margin-bottom:12px;">🔪</div>
+        <h3 style="font-family:'Playfair Display',serif; color:#2d6a2d; margin-bottom:8px;">2. Prepare</h3>
+        <p style="color:#777; font-size:0.9rem; line-height:1.7;">Fruits are washed, peeled, and carefully prepared in our clean, hygienic kitchen.</p>
+      </div>
+      <div>
+        <div style="font-size:3rem; margin-bottom:12px;">🥤</div>
+        <h3 style="font-family:'Playfair Display',serif; color:#2d6a2d; margin-bottom:8px;">3. Blend</h3>
+        <p style="color:#777; font-size:0.9rem; line-height:1.7;">Each blend is crafted to perfection — the right balance of flavour, nutrition, and freshness.</p>
+      </div>
+      <div>
+        <div style="font-size:3rem; margin-bottom:12px;">🚚</div>
+        <h3 style="font-family:'Playfair Display',serif; color:#2d6a2d; margin-bottom:8px;">4. Deliver</h3>
+        <p style="color:#777; font-size:0.9rem; line-height:1.7;">Your juice is bottled and delivered fresh — straight to you, anywhere in Ghana.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TEAM ── -->
+  <div class="team-section">
+    <div class="section-eyebrow">The People Behind the Juice</div>
+    <h2 class="section-heading">Meet Our Team</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👩‍🍳</div>
+        <div class="team-name">Sevivi Founder</div>
+        <div class="team-role">Founder & Head Blender</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🌿</div>
+        <div class="team-name">Sourcing Team</div>
+        <div class="team-role">Farm Relations</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🚚</div>
+        <div class="team-name">Delivery Crew</div>
+        <div class="team-role">Logistics & Delivery</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">💬</div>
+        <div class="team-name">Customer Care</div>
+        <div class="team-role">Support & Orders</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CTA ── -->
+  <div class="cta-section">
+    <h2>Ready to Taste the Difference?</h2>
+    <p>Order your fresh Sevivi Juice today and experience the goodness of 100% organic fruit in every sip.</p>
+    <div class="cta-btns">
+      <a href="index.html#products" class="btn-white">🥤 See Our Juices</a>
+      <a href="contact.html" class="btn-outline-white">📬 Order Now</a>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">Sevivi <span>Juice</span></div>
+        <p class="footer-tagline">Freshly made organic juice using natural fruits with no additives or preservatives. Delivering goodness to every corner of Ghana and beyond.</p>
+        <div class="footer-badges">
+          <span class="badge">🌿 Organic</span>
+          <span class="badge">✓ No Additives</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="index.html#products">Our Products</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-heading">Get In Touch</div>
+        <div class="footer-contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text">+233 241 783 090</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="contact-icon">💬</div>
+          <div class="contact-text"><a href="https://wa.me/233241783090" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">WhatsApp: 0241 783 090</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-text">sevivieateryandjuicebar@gmail.com</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">Accra &amp; Ho, Ghana<br>Delivery available nationwide</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 <span>Sevivi Juice</span>. All rights reserved. Freshly made organic juice.</div>
+      <div class="footer-badges">
+        <span class="badge">Accra</span>
+        <span class="badge">Ho</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="nav-auth.js"></script>
+
+  <!-- WhatsApp float button -->
+  <a href="https://wa.me/233241783090" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span>WhatsApp Us</span>
+  </a>
+
+</body>
+</html>

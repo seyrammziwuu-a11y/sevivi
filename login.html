@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Sevivi Juice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+  <!-- Google Analytics Tracking Code -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4LS8WTLGCL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4LS8WTLGCL');
+  </script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo-wrap">
+      <span class="logo-text">Sevivi<span>Juice</span></span>
+    </a>
+    <a href="index.html" class="nav-back">← Back to Home</a>
+  </nav>
+
+  <!-- Auth Card -->
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <h1>Welcome back 🍋</h1>
+      <p class="subtitle">Sign in to your Sevivi Juice account</p>
+
+      <div class="alert alert-error" id="error-msg" role="alert"></div>
+      <div class="alert alert-success" id="success-msg" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="identifier">Email Address</label>
+          <input
+            type="email"
+            id="identifier"
+            name="identifier"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Toggle password visibility">👁</button>
+          </div>
+        </div>
+
+        <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+
+        <button type="submit" class="btn-primary" id="login-btn">Sign In</button>
+      </form>
+
+      <div class="divider">or</div>
+
+      <div class="switch-link">
+        Don't have an account? <a href="signup.html">Create one</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // Redirect if already logged in
+    redirectIfLoggedIn('profile.html');
+
+    // Show success message if redirected from signup or password reset
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('registered') === '1') {
+      showSuccess('Account created! Please sign in.');
+    }
+    if (params.get('reset') === '1') {
+      showSuccess('Password reset successfully. Please sign in.');
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('error-msg');
+      el.textContent = msg;
+      el.classList.add('show');
+      document.getElementById('success-msg').classList.remove('show');
+    }
+
+    function showSuccess(msg) {
+      const el = document.getElementById('success-msg');
+      el.textContent = msg;
+      el.classList.add('show');
+      document.getElementById('error-msg').classList.remove('show');
+    }
+
+    // Password toggle
+    document.getElementById('pw-toggle').addEventListener('click', function () {
+      const input = document.getElementById('password');
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      this.textContent = isHidden ? '🙈' : '👁';
+    });
+
+    // Login form submit
+    document.getElementById('login-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const identifier = document.getElementById('identifier').value.trim();
+      const password = document.getElementById('password').value;
+      const btn = document.getElementById('login-btn');
+
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+
+      const result = await login(identifier, password);
+
+      if (result.ok) {
+        showSuccess('Login successful! Redirecting…');
+        setTimeout(() => { window.location.href = 'index.html'; }, 800);
+      } else {
+        showError(result.msg);
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      }
+    });
+  </script>
+</body>
+</html>

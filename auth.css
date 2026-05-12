@@ -1,0 +1,276 @@
+/* ── auth.css — shared styles for login / signup / forgot-password ── */
+
+:root {
+  --green: #2d6a2d;
+  --lime: #7bbf2a;
+  --orange: #f07c1a;
+  --cream: #fdf8ee;
+  --dark: #1a1a1a;
+  --text: #3a3a2a;
+  --red: #d9534f;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Navbar ── */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+  height: 70px;
+  background: rgba(10,30,10,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(123,191,42,0.2);
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #7bbf2a;
+  letter-spacing: 1px;
+}
+
+.logo-text span { color: #f07c1a; }
+
+.nav-back {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-back:hover { color: #7bbf2a; }
+
+/* ── Auth card ── */
+.auth-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px 40px;
+  background: linear-gradient(135deg, #0a1e0a 0%, #1a3a0a 50%, #0a1e0a 100%);
+  min-height: 100vh;
+}
+
+.auth-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 44px 40px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+}
+
+.auth-card h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+
+.auth-card .subtitle {
+  font-size: 0.9rem;
+  color: #777;
+  margin-bottom: 28px;
+}
+
+/* ── Form elements ── */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark);
+  background: #fafafa;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 3px rgba(123,191,42,0.15);
+  background: #fff;
+}
+
+.form-group input.error {
+  border-color: var(--red);
+}
+
+/* ── Password wrapper with toggle ── */
+.pw-wrap {
+  position: relative;
+}
+
+.pw-wrap input {
+  padding-right: 44px;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  font-size: 1rem;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.pw-toggle:hover { color: var(--lime); }
+
+/* ── Forgot link ── */
+.forgot-link {
+  display: block;
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--orange);
+  text-decoration: none;
+  margin-top: -10px;
+  margin-bottom: 18px;
+  transition: color 0.2s;
+}
+
+.forgot-link:hover { color: var(--green); }
+
+/* ── Submit button ── */
+.btn-primary {
+  width: 100%;
+  padding: 13px;
+  background: var(--lime);
+  color: var(--dark);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover { background: var(--orange); color: #fff; }
+.btn-primary:active { transform: scale(0.98); }
+
+/* ── Alert messages ── */
+.alert {
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin-bottom: 18px;
+  display: none;
+}
+
+.alert.show { display: block; }
+
+.alert-error {
+  background: #fdecea;
+  color: #b71c1c;
+  border: 1px solid #f5c6cb;
+}
+
+.alert-success {
+  background: #e8f5e9;
+  color: #1b5e20;
+  border: 1px solid #c3e6cb;
+}
+
+/* ── Divider ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  color: #bbb;
+  font-size: 0.8rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+/* ── Switch link ── */
+.switch-link {
+  text-align: center;
+  font-size: 0.88rem;
+  color: #666;
+  margin-top: 20px;
+}
+
+.switch-link a {
+  color: var(--lime);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.switch-link a:hover { color: var(--orange); }
+
+/* ── Step indicator (forgot password) ── */
+.steps {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.step {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: #e0e0e0;
+  transition: background 0.3s;
+}
+
+.step.active { background: var(--lime); }
+.step.done { background: var(--green); }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .auth-card { padding: 32px 22px; }
+  .auth-card h1 { font-size: 1.5rem; }
+}

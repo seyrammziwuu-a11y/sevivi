@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Products | Sevivi Juice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Page hero ── */
+    .page-hero {
+      margin-top: 75px;
+      background: linear-gradient(135deg,#0a1e0a 0%,#1a3a0a 60%,#0a1e0a 100%);
+      padding: 70px 5% 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:url('bg.jpeg') center/cover no-repeat;
+      opacity:.12;
+    }
+    .page-hero-inner { position:relative; z-index:1; }
+    .page-hero .eyebrow {
+      display:inline-block;
+      background:rgba(123,191,42,.2);
+      border:1px solid rgba(123,191,42,.5);
+      color:#7bbf2a;
+      padding:5px 18px;
+      border-radius:20px;
+      font-size:.75rem;
+      font-weight:700;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin-bottom:16px;
+    }
+    .page-hero h1 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2rem,5vw,3.4rem);
+      color:#fff;
+      margin-bottom:12px;
+    }
+    .page-hero h1 span { color:#7bbf2a; }
+    .page-hero p { color:rgba(255,255,255,.75); font-size:1rem; max-width:520px; margin:0 auto; line-height:1.7; }
+
+    /* ── Filter bar ── */
+    .filter-bar {
+      background:#fff;
+      border-bottom:1px solid #eee;
+      padding:18px 5%;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      position:sticky;
+      top:75px;
+      z-index:100;
+    }
+    .filter-bar span { font-size:.8rem; font-weight:700; color:#999; letter-spacing:1px; text-transform:uppercase; margin-right:6px; }
+    .filter-btn {
+      background:none;
+      border:1.5px solid #ddd;
+      color:#555;
+      padding:7px 18px;
+      border-radius:20px;
+      font-size:.82rem;
+      font-weight:600;
+      cursor:pointer;
+      font-family:'DM Sans',sans-serif;
+      transition:all .2s;
+    }
+    .filter-btn:hover,.filter-btn.active {
+      background:#7bbf2a;
+      border-color:#7bbf2a;
+      color:#1a1a1a;
+    }
+
+    /* ── Products grid ── */
+    .products-page {
+      padding:60px 5% 80px;
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    .products-page-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+      gap:28px;
+    }
+
+    /* ── Full product card ── */
+    .pcard {
+      background:#fff;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 4px 24px rgba(0,0,0,.07);
+      border:1px solid rgba(0,0,0,.05);
+      transition:transform .3s,box-shadow .3s;
+      display:flex;
+      flex-direction:column;
+    }
+    .pcard:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(0,0,0,.13); }
+
+    .pcard-img {
+      height:200px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:5rem;
+      position:relative;
+    }
+    .pcard-img.bg1 { background:linear-gradient(135deg,#ffe0e0,#ffb3b3); }
+    .pcard-img.bg2 { background:linear-gradient(135deg,#e0ffe8,#b3ffc6); }
+    .pcard-img.bg3 { background:linear-gradient(135deg,#fff3e0,#ffd9a0); }
+    .pcard-img.bg4 { background:linear-gradient(135deg,#f3e0ff,#d9a0ff); }
+
+    .pcard-badge {
+      position:absolute;
+      top:14px;
+      left:14px;
+      background:#f07c1a;
+      color:#fff;
+      font-size:.68rem;
+      font-weight:700;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      padding:4px 12px;
+      border-radius:20px;
+    }
+    .pcard-badge.new { background:#7bbf2a; color:#1a1a1a; }
+
+    .pcard-body { padding:22px 22px 0; flex:1; }
+
+    .pcard-name {
+      font-family:'Playfair Display',serif;
+      font-size:1.15rem;
+      color:#1a1a1a;
+      margin-bottom:8px;
+      line-height:1.3;
+    }
+
+    .pcard-desc { color:#888; font-size:.88rem; line-height:1.65; margin-bottom:14px; }
+
+    .pcard-tags {
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-bottom:16px;
+    }
+    .pcard-tags span {
+      background:rgba(123,191,42,.12);
+      color:#2d6a2d;
+      font-size:.7rem;
+      font-weight:700;
+      padding:3px 10px;
+      border-radius:20px;
+      border:1px solid rgba(123,191,42,.25);
+    }
+
+    .pcard-ingredients {
+      font-size:.8rem;
+      color:#aaa;
+      margin-bottom:16px;
+    }
+    .pcard-ingredients strong { color:#555; }
+
+    /* ── Size selector ── */
+    .pcard-sizes {
+      display:flex;
+      gap:8px;
+      margin-bottom:18px;
+    }
+    .size-btn {
+      flex:1;
+      border:1.5px solid #ddd;
+      background:none;
+      border-radius:8px;
+      padding:8px 4px;
+      cursor:pointer;
+      font-family:'DM Sans',sans-serif;
+      transition:all .2s;
+      text-align:center;
+    }
+    .size-btn .sz { font-size:.78rem; font-weight:700; color:#555; display:block; }
+    .size-btn .pr { font-size:.9rem; font-weight:900; color:#2d6a2d; display:block; margin-top:2px; }
+    .size-btn:hover,.size-btn.selected {
+      border-color:#7bbf2a;
+      background:rgba(123,191,42,.1);
+    }
+    .size-btn.selected .sz { color:#2d6a2d; }
+
+    /* ── Qty + order ── */
+    .pcard-footer {
+      padding:0 22px 22px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-top:auto;
+    }
+
+    .qty-wrap {
+      display:flex;
+      align-items:center;
+      border:1.5px solid #ddd;
+      border-radius:8px;
+      overflow:hidden;
+    }
+    .qty-btn {
+      background:none;
+      border:none;
+      width:34px;
+      height:38px;
+      font-size:1.1rem;
+      cursor:pointer;
+      color:#555;
+      transition:background .15s;
+    }
+    .qty-btn:hover { background:#f5f5f5; }
+    .qty-num {
+      width:34px;
+      text-align:center;
+      font-weight:700;
+      font-size:.95rem;
+      color:#1a1a1a;
+      border:none;
+      outline:none;
+      background:none;
+    }
+
+    .order-btn {
+      flex:1;
+      background:#7bbf2a;
+      color:#1a1a1a;
+      border:none;
+      border-radius:8px;
+      padding:10px 16px;
+      font-size:.88rem;
+      font-weight:700;
+      font-family:'DM Sans',sans-serif;
+      cursor:pointer;
+      transition:background .2s,transform .15s;
+    }
+    .order-btn:hover { background:#f07c1a; color:#fff; transform:scale(1.02); }
+
+    /* ── Order modal ── */
+    .modal-overlay {
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.55);
+      z-index:2000;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .modal-overlay.open { display:flex; }
+
+    .modal {
+      background:#fff;
+      border-radius:20px;
+      width:100%;
+      max-width:480px;
+      max-height:90vh;
+      overflow-y:auto;
+      box-shadow:0 30px 80px rgba(0,0,0,.3);
+      animation:slideUp .25s ease;
+    }
+    @keyframes slideUp { from{transform:translateY(30px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+    .modal-header {
+      background:linear-gradient(135deg,#0a1e0a,#1a3a0a);
+      padding:24px 28px;
+      border-radius:20px 20px 0 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .modal-header h2 { font-family:'Playfair Display',serif; color:#fff; font-size:1.3rem; }
+    .modal-close {
+      background:rgba(255,255,255,.15);
+      border:none;
+      color:#fff;
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      font-size:1.1rem;
+      cursor:pointer;
+      transition:background .2s;
+    }
+    .modal-close:hover { background:rgba(255,255,255,.3); }
+
+    .modal-body { padding:28px; }
+
+    .modal-summary {
+      background:#f9f9f9;
+      border-radius:12px;
+      padding:16px 18px;
+      margin-bottom:22px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .modal-summary .emoji { font-size:2.4rem; }
+    .modal-summary .info .name { font-weight:700; color:#1a1a1a; font-size:.95rem; }
+    .modal-summary .info .detail { color:#888; font-size:.82rem; margin-top:3px; }
+
+    .form-group { margin-bottom:16px; }
+    .form-group label {
+      display:block;
+      font-size:.78rem;
+      font-weight:700;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+      color:#555;
+      margin-bottom:6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width:100%;
+      padding:11px 14px;
+      border:1.5px solid #ddd;
+      border-radius:8px;
+      font-size:.92rem;
+      font-family:'DM Sans',sans-serif;
+      color:#1a1a1a;
+      background:#fafafa;
+      outline:none;
+      transition:border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color:#7bbf2a; background:#fff; }
+    .form-group textarea { resize:vertical; min-height:80px; }
+
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+    .modal-total {
+      background:rgba(123,191,42,.1);
+      border:1px solid rgba(123,191,42,.3);
+      border-radius:10px;
+      padding:14px 18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:20px;
+    }
+    .modal-total .label { font-size:.82rem; color:#555; font-weight:600; }
+    .modal-total .amount { font-family:'Playfair Display',serif; font-size:1.5rem; color:#2d6a2d; font-weight:900; }
+
+    .submit-btn {
+      width:100%;
+      background:#7bbf2a;
+      color:#1a1a1a;
+      border:none;
+      border-radius:10px;
+      padding:14px;
+      font-size:1rem;
+      font-weight:700;
+      font-family:'DM Sans',sans-serif;
+      cursor:pointer;
+      transition:background .2s;
+    }
+    .submit-btn:hover { background:#f07c1a; color:#fff; }
+
+    /* ── Success toast ── */
+    .toast {
+      position:fixed;
+      bottom:30px;
+      right:30px;
+      background:#2d6a2d;
+      color:#fff;
+      padding:14px 22px;
+      border-radius:12px;
+      font-weight:600;
+      font-size:.92rem;
+      box-shadow:0 10px 30px rgba(0,0,0,.2);
+      z-index:3000;
+      transform:translateY(80px);
+      opacity:0;
+      transition:all .35s ease;
+    }
+    .toast.show { transform:translateY(0); opacity:1; }
+
+    /* ── Why us strip ── */
+    .why-strip {
+      background:#fff;
+      border-top:1px solid #eee;
+      border-bottom:1px solid #eee;
+      padding:40px 5%;
+    }
+    .why-inner {
+      max-width:1100px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:24px;
+      text-align:center;
+    }
+    .why-item .icon { font-size:2rem; margin-bottom:8px; }
+    .why-item .title { font-weight:700; color:#2d6a2d; font-size:.9rem; margin-bottom:4px; }
+    .why-item .desc { color:#999; font-size:.8rem; line-height:1.5; }
+
+    /* ── Hidden cards for filter ── */
+    .pcard.hidden { display:none; }
+
+    @media(max-width:600px) {
+      .form-row { grid-template-columns:1fr; }
+      .pcard-footer { flex-direction:column; }
+      .order-btn { width:100%; }
+    }
+  </style>
+  <!-- Google Analytics Tracking Code -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4LS8WTLGCL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4LS8WTLGCL');
+  </script>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <header class="navbar">
+    <a href="index.html" class="logo-wrap">
+      <span class="logo-text">Sevivi<span>Juice</span></span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="dropdown">
+          <button class="dropbtn active">Products ▾</button>
+          <div class="dropdown-content">
+            <div class="section-label">Our Blends</div>
+            <a href="#watermelon">🍉 Watermelon &amp; Ginger</a>
+            <a href="#pineapple">🍍 Pineapple, Cucumber &amp; Ginger</a>
+            <a href="#carrot">🥕 Carrot, Pineapple &amp; Ginger</a>
+            <a href="#strawberry">🍓 Strawberry, Watermelon, Beetroot &amp; Ginger</a>
+            <div class="divider"></div>
+            <a href="products.html">🛒 View All Products</a>
+          </div>
+        </li>
+        <li class="dropdown">
+          <button class="dropbtn">CONTACT ▾</button>
+          <div class="dropdown-content">
+            <div class="section-label">Contact</div>
+            <a href="contact.html">📬 Contact Form</a>
+            <a href="tel:+233241783090">📞 0241 783 090</a>
+            <a href="https://wa.me/233241783090" target="_blank" rel="noopener">💬 WhatsApp Us</a>
+            <a href="mailto:sevivieateryandjuicebar@gmail.com">✉️ Email Us</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ── HERO ── -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="eyebrow">🥤 Fresh Daily</div>
+      <h1>Our <span>Organic</span> Blends</h1>
+      <p>Every juice is made fresh from 100% natural fruits — no additives, no preservatives, just pure goodness in every sip.</p>
+    </div>
+  </div>
+
+  <!-- ── WHY US ── -->
+  <div class="why-strip">
+    <div class="why-inner">
+      <div class="why-item"><div class="icon">🌿</div><div class="title">100% Organic</div><div class="desc">Only naturally grown fruits, sourced fresh daily</div></div>
+      <div class="why-item"><div class="icon">🚫</div><div class="title">No Additives</div><div class="desc">Zero preservatives, zero artificial flavours</div></div>
+      <div class="why-item"><div class="icon">⚡</div><div class="title">Made Fresh</div><div class="desc">Blended every morning for maximum nutrition</div></div>
+      <div class="why-item"><div class="icon">🚚</div><div class="title">Fast Delivery</div><div class="desc">Delivered to your door across Ghana</div></div>
+      <div class="why-item"><div class="icon">💚</div><div class="title">Healthy Choice</div><div class="desc">Rich in vitamins, minerals &amp; antioxidants</div></div>
+    </div>
+  </div>
+
+  <!-- ── FILTER BAR ── -->
+  <div class="filter-bar">
+    <span>Filter:</span>
+    <button class="filter-btn active" data-filter="all">All Blends</button>
+    <button class="filter-btn" data-filter="hydrating">Hydrating</button>
+    <button class="filter-btn" data-filter="detox">Detox</button>
+    <button class="filter-btn" data-filter="vitamins">Vitamins</button>
+    <button class="filter-btn" data-filter="antioxidant">Antioxidant</button>
+  </div>
+
+  <!-- ── PRODUCTS GRID ── -->
+  <div class="products-page">
+    <div class="products-page-grid" id="products-grid">
+
+      <!-- Card 1: Watermelon & Ginger -->
+      <div class="pcard" id="watermelon" data-tags="hydrating refreshing">
+        <div class="pcard-img bg1">
+          <span class="pcard-badge">Best Seller</span>
+          🍉
+        </div>
+        <div class="pcard-body">
+          <h3 class="pcard-name">Watermelon &amp; Ginger</h3>
+          <p class="pcard-desc">Refreshing and hydrating with a spicy ginger kick. Perfect for any time of day — light, clean, and energising.</p>
+          <div class="pcard-tags"><span>Hydrating</span><span>Refreshing</span><span>Spicy</span></div>
+          <p class="pcard-ingredients"><strong>Ingredients:</strong> Fresh Watermelon, Ginger Root, Lime Juice</p>
+          <div class="pcard-sizes" data-product="Watermelon &amp; Ginger" data-emoji="🍉">
+            <button class="size-btn selected" data-size="250ml" data-price="10">
+              <span class="sz">250ml</span><span class="pr">GH₵10</span>
+            </button>
+            <button class="size-btn" data-size="500ml" data-price="15">
+              <span class="sz">500ml</span><span class="pr">GH₵15</span>
+            </button>
+            <button class="size-btn" data-size="1L" data-price="25">
+              <span class="sz">1 Litre</span><span class="pr">GH₵25</span>
+            </button>
+          </div>
+        </div>
+        <div class="pcard-footer">
+          <div class="qty-wrap">
+            <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+            <input class="qty-num" type="number" value="1" min="1" max="20" readonly>
+            <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+          </div>
+          <button class="order-btn" onclick="openModal(this)">🛒 Order Now</button>
+        </div>
+      </div>
+
+      <!-- Card 2: Pineapple, Cucumber & Ginger -->
+      <div class="pcard" id="pineapple" data-tags="detox tropical">
+        <div class="pcard-img bg2">
+          🍍
+        </div>
+        <div class="pcard-body">
+          <h3 class="pcard-name">Pineapple, Cucumber &amp; Ginger</h3>
+          <p class="pcard-desc">Tropical sweetness meets cooling cucumber. A detox dream in a glass — cleansing, light, and utterly refreshing.</p>
+          <div class="pcard-tags"><span>Detox</span><span>Tropical</span><span>Cooling</span></div>
+          <p class="pcard-ingredients"><strong>Ingredients:</strong> Fresh Pineapple, Cucumber, Ginger Root, Mint</p>
+          <div class="pcard-sizes" data-product="Pineapple, Cucumber &amp; Ginger" data-emoji="🍍">
+            <button class="size-btn selected" data-size="250ml" data-price="10">
+              <span class="sz">250ml</span><span class="pr">GH₵10</span>
+            </button>
+            <button class="size-btn" data-size="500ml" data-price="15">
+              <span class="sz">500ml</span><span class="pr">GH₵15</span>
+            </button>
+            <button class="size-btn" data-size="1L" data-price="25">
+              <span class="sz">1 Litre</span><span class="pr">GH₵25</span>
+            </button>
+          </div>
+        </div>
+        <div class="pcard-footer">
+          <div class="qty-wrap">
+            <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+            <input class="qty-num" type="number" value="1" min="1" max="20" readonly>
+            <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+          </div>
+          <button class="order-btn" onclick="openModal(this)">🛒 Order Now</button>
+        </div>
+      </div>
+
+      <!-- Card 3: Carrot, Pineapple & Ginger -->
+      <div class="pcard" id="carrot" data-tags="vitamins tropical nourishing">
+        <div class="pcard-img bg3">
+          🥕
+        </div>
+        <div class="pcard-body">
+          <h3 class="pcard-name">Carrot, Pineapple &amp; Ginger</h3>
+          <p class="pcard-desc">Rich in vitamins with a sweet tropical twist. Nourish from the inside out — great for skin, eyes, and immunity.</p>
+          <div class="pcard-tags"><span>Vitamins</span><span>Tropical</span><span>Nourishing</span></div>
+          <p class="pcard-ingredients"><strong>Ingredients:</strong> Fresh Carrot, Pineapple, Ginger Root, Orange Juice</p>
+          <div class="pcard-sizes" data-product="Carrot, Pineapple &amp; Ginger" data-emoji="🥕">
+            <button class="size-btn selected" data-size="250ml" data-price="10">
+              <span class="sz">250ml</span><span class="pr">GH₵10</span>
+            </button>
+            <button class="size-btn" data-size="500ml" data-price="15">
+              <span class="sz">500ml</span><span class="pr">GH₵15</span>
+            </button>
+            <button class="size-btn" data-size="1L" data-price="25">
+              <span class="sz">1 Litre</span><span class="pr">GH₵25</span>
+            </button>
+          </div>
+        </div>
+        <div class="pcard-footer">
+          <div class="qty-wrap">
+            <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+            <input class="qty-num" type="number" value="1" min="1" max="20" readonly>
+            <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+          </div>
+          <button class="order-btn" onclick="openModal(this)">🛒 Order Now</button>
+        </div>
+      </div>
+
+      <!-- Card 4: Strawberry, Watermelon, Beetroot & Ginger -->
+      <div class="pcard" id="strawberry" data-tags="antioxidant berry bold">
+        <div class="pcard-img bg4">
+          <span class="pcard-badge new">New</span>
+          🍓
+        </div>
+        <div class="pcard-body">
+          <h3 class="pcard-name">Strawberry, Watermelon, Beetroot &amp; Ginger</h3>
+          <p class="pcard-desc">Antioxidant powerhouse with deep berry flavors. Bold, beautiful, and packed with nutrients your body loves.</p>
+          <div class="pcard-tags"><span>Antioxidant</span><span>Bold</span><span>Berry</span></div>
+          <p class="pcard-ingredients"><strong>Ingredients:</strong> Strawberry, Watermelon, Beetroot, Ginger Root, Lemon</p>
+          <div class="pcard-sizes" data-product="Strawberry, Watermelon, Beetroot &amp; Ginger" data-emoji="🍓">
+            <button class="size-btn selected" data-size="250ml" data-price="12">
+              <span class="sz">250ml</span><span class="pr">GH₵12</span>
+            </button>
+            <button class="size-btn" data-size="500ml" data-price="18">
+              <span class="sz">500ml</span><span class="pr">GH₵18</span>
+            </button>
+            <button class="size-btn" data-size="1L" data-price="30">
+              <span class="sz">1 Litre</span><span class="pr">GH₵30</span>
+            </button>
+          </div>
+        </div>
+        <div class="pcard-footer">
+          <div class="qty-wrap">
+            <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+            <input class="qty-num" type="number" value="1" min="1" max="20" readonly>
+            <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+          </div>
+          <button class="order-btn" onclick="openModal(this)">🛒 Order Now</button>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+  </div><!-- /products-page -->
+
+  <!-- ── ORDER MODAL ── -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Place Your Order</h2>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+
+        <!-- Order summary -->
+        <div class="modal-summary">
+          <div class="emoji" id="modal-emoji">🥤</div>
+          <div class="info">
+            <div class="name" id="modal-product-name">Product</div>
+            <div class="detail" id="modal-product-detail">Size · Qty</div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form id="order-form" onsubmit="submitOrder(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="o-name">Full Name *</label>
+              <input type="text" id="o-name" placeholder="Jane Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="o-phone">Phone Number *</label>
+              <input type="tel" id="o-phone" placeholder="0241 783 090" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="o-email">Email Address</label>
+            <input type="email" id="o-email" placeholder="jane@example.com">
+          </div>
+          <div class="form-group">
+            <label for="o-address">Delivery Address *</label>
+            <input type="text" id="o-address" placeholder="Street, Area, City" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="o-city">City *</label>
+              <select id="o-city" required>
+                <option value="">Select city</option>
+                <option>Accra</option>
+                <option>Ho</option>
+                <option>Kumasi</option>
+                <option>Takoradi</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="o-delivery">Delivery Time</label>
+              <select id="o-delivery">
+                <option>As soon as possible</option>
+                <option>Morning (8am – 12pm)</option>
+                <option>Afternoon (12pm – 5pm)</option>
+                <option>Evening (5pm – 8pm)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="o-notes">Special Notes</label>
+            <textarea id="o-notes" placeholder="Any special requests or instructions…"></textarea>
+          </div>
+
+          <!-- Total -->
+          <div class="modal-total">
+            <span class="label">Order Total</span>
+            <span class="amount" id="modal-total">GH₵ 0</span>
+          </div>
+
+          <button type="submit" class="submit-btn">✅ Confirm Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SUCCESS TOAST ── -->
+  <div class="toast" id="toast">🎉 Order placed! We'll contact you shortly.</div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">Sevivi <span>Juice</span></div>
+        <p class="footer-tagline">Freshly made organic juice using natural fruits with no additives or preservatives.</p>
+        <div class="footer-badges">
+          <span class="badge">🌿 Organic</span>
+          <span class="badge">✓ No Additives</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products.html">Our Products</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Get In Touch</div>
+        <div class="footer-contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text">+233 241 783 090</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="contact-icon">💬</div>
+          <div class="contact-text"><a href="https://wa.me/233241783090" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">WhatsApp: 0241 783 090</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-text">sevivieateryandjuicebar@gmail.com</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">Accra &amp; Ho, Ghana</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 <span>Sevivi Juice</span>. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="db.js"></script>
+  <script src="auth.js"></script>
+  <script src="nav-auth.js"></script>
+  <script>
+    /* ── Size selection ── */
+    document.querySelectorAll('.pcard-sizes').forEach(function(wrap) {
+      wrap.querySelectorAll('.size-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          wrap.querySelectorAll('.size-btn').forEach(function(b){ b.classList.remove('selected'); });
+          btn.classList.add('selected');
+        });
+      });
+    });
+
+    /* ── Qty controls ── */
+    function changeQty(btn, delta) {
+      var input = btn.parentElement.querySelector('.qty-num');
+      var val = parseInt(input.value) + delta;
+      if (val < 1) val = 1;
+      if (val > 20) val = 20;
+      input.value = val;
+    }
+
+    /* ── Filter ── */
+    document.querySelectorAll('.filter-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        var filter = btn.dataset.filter;
+        document.querySelectorAll('.pcard').forEach(function(card) {
+          if (filter === 'all') {
+            card.classList.remove('hidden');
+          } else {
+            var tags = card.dataset.tags || '';
+            if (tags.indexOf(filter) !== -1) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          }
+        });
+      });
+    });
+
+    /* ── Modal ── */
+    var currentCard = null;
+
+    function openModal(btn) {
+      currentCard = btn.closest('.pcard');
+      var sizesWrap = currentCard.querySelector('.pcard-sizes');
+      var selectedSize = sizesWrap.querySelector('.size-btn.selected');
+      var qty = parseInt(currentCard.querySelector('.qty-num').value);
+      var price = parseInt(selectedSize.dataset.price);
+      var size = selectedSize.dataset.size;
+      var product = sizesWrap.dataset.product;
+      var emoji = sizesWrap.dataset.emoji;
+      var total = price * qty;
+
+      document.getElementById('modal-emoji').textContent = emoji;
+      document.getElementById('modal-product-name').textContent = product;
+      document.getElementById('modal-product-detail').textContent = size + ' · Qty: ' + qty + ' · GH₵' + price + ' each';
+      document.getElementById('modal-total').textContent = 'GH₵ ' + total;
+
+      // Pre-fill email if logged in
+      var session = getSession ? getSession() : null;
+      if (session) {
+        document.getElementById('o-email').value = session.email || '';
+        document.getElementById('o-name').value = session.fullName || '';
+      }
+
+      document.getElementById('modal-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOutside(e) {
+      if (e.target === document.getElementById('modal-overlay')) closeModal();
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    /* ── Submit order ── */
+    function submitOrder(e) {
+      e.preventDefault();
+
+      // Gather form values
+      var sizesWrap   = currentCard.querySelector('.pcard-sizes');
+      var selectedSize = sizesWrap.querySelector('.size-btn.selected');
+      var qty         = parseInt(currentCard.querySelector('.qty-num').value);
+      var price       = parseInt(selectedSize.dataset.price);
+      var size        = selectedSize.dataset.size;
+      var product     = sizesWrap.dataset.product;
+      var emoji       = sizesWrap.dataset.emoji;
+      var session     = (typeof getSession === 'function') ? getSession() : null;
+
+      // Save order to database
+      Orders.create({
+        productName:     product,
+        productEmoji:    emoji,
+        size:            size,
+        qty:             qty,
+        unitPrice:       price,
+        totalPrice:      price * qty,
+        customerName:    document.getElementById('o-name').value,
+        customerEmail:   document.getElementById('o-email').value,
+        customerPhone:   document.getElementById('o-phone').value,
+        deliveryAddress: document.getElementById('o-address').value,
+        city:            document.getElementById('o-city').value,
+        deliveryTime:    document.getElementById('o-delivery').value,
+        notes:           document.getElementById('o-notes').value,
+        userId:          session ? session.id : null,
+        status:          'pending',
+      });
+
+      closeModal();
+      document.getElementById('order-form').reset();
+
+      var toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(function(){ toast.classList.remove('show'); }, 4000);
+    }
+
+    /* ── Scroll to anchor from URL hash ── */
+    window.addEventListener('load', function() {
+      if (window.location.hash) {
+        var el = document.querySelector(window.location.hash);
+        if (el) {
+          setTimeout(function(){
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.style.outline = '3px solid #7bbf2a';
+            el.style.outlineOffset = '6px';
+            setTimeout(function(){ el.style.outline = ''; el.style.outlineOffset = ''; }, 2000);
+          }, 400);
+        }
+      }
+    });
+  </script>
+
+  <!-- WhatsApp float button -->
+  <a href="https://wa.me/233241783090" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span>WhatsApp Us</span>
+  </a>
+</body>
+</html>

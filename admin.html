@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Sevivi Juice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green:#2d6a2d; --lime:#7bbf2a; --orange:#f07c1a;
+      --dark:#1a1a1a; --cream:#fdf8ee; --text:#3a3a2a;
+      --sidebar:#0f2010; --card:#fff;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'DM Sans',sans-serif;background:#f0f4f0;color:var(--text);display:flex;min-height:100vh;}
+
+    /* ── Sidebar ── */
+    .sidebar{width:240px;background:var(--sidebar);min-height:100vh;position:fixed;top:0;left:0;z-index:100;display:flex;flex-direction:column;}
+    .sidebar-logo{padding:24px 20px;border-bottom:1px solid rgba(123,191,42,.2);}
+    .sidebar-logo .logo-text{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:#7bbf2a;}
+    .sidebar-logo .logo-text span{color:#f07c1a;}
+    .sidebar-logo small{color:rgba(255,255,255,.4);font-size:.72rem;letter-spacing:1px;text-transform:uppercase;display:block;margin-top:2px;}
+    .sidebar nav{flex:1;padding:16px 0;}
+    .nav-item{display:flex;align-items:center;gap:12px;padding:12px 20px;color:rgba(255,255,255,.65);font-size:.88rem;font-weight:500;cursor:pointer;transition:all .2s;border-left:3px solid transparent;text-decoration:none;}
+    .nav-item:hover,.nav-item.active{color:#fff;background:rgba(123,191,42,.12);border-left-color:#7bbf2a;}
+    .nav-item .icon{font-size:1.1rem;width:22px;text-align:center;}
+    .sidebar-footer{padding:16px 20px;border-top:1px solid rgba(123,191,42,.15);}
+    .sidebar-footer a{color:rgba(255,255,255,.5);font-size:.8rem;text-decoration:none;display:block;margin-bottom:6px;transition:color .2s;}
+    .sidebar-footer a:hover{color:#7bbf2a;}
+
+    /* ── Main ── */
+    .main{margin-left:240px;flex:1;padding:28px 32px;min-height:100vh;}
+    .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+    .page-header h1{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--green);}
+    .page-header .sub{color:#999;font-size:.85rem;margin-top:2px;}
+
+    /* ── Stat cards ── */
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin-bottom:32px;}
+    .stat-card{background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 12px rgba(0,0,0,.06);border-left:4px solid var(--lime);}
+    .stat-card.orange{border-left-color:var(--orange);}
+    .stat-card.green{border-left-color:var(--green);}
+    .stat-card.red{border-left-color:#e53935;}
+    .stat-card .label{font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#aaa;margin-bottom:8px;}
+    .stat-card .value{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--dark);line-height:1;}
+    .stat-card .value span{font-size:.9rem;font-family:'DM Sans',sans-serif;font-weight:400;color:#aaa;}
+
+    /* ── Section panels ── */
+    .panel{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:28px;overflow:hidden;display:none;}
+    .panel.active{display:block;}
+    .panel-header{padding:18px 24px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between;}
+    .panel-header h2{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--green);}
+    .panel-body{padding:0;}
+
+    /* ── Tables ── */
+    .db-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+    .db-table th{background:#f8faf8;padding:11px 16px;text-align:left;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;border-bottom:1px solid #eee;}
+    .db-table td{padding:12px 16px;border-bottom:1px solid #f5f5f5;vertical-align:middle;}
+    .db-table tr:last-child td{border-bottom:none;}
+    .db-table tr:hover td{background:#fafff8;}
+
+    /* ── Badges ── */
+    .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.7rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+    .badge-green{background:rgba(45,106,45,.12);color:#2d6a2d;}
+    .badge-orange{background:rgba(240,124,26,.12);color:#c0620a;}
+    .badge-red{background:rgba(229,57,53,.12);color:#c62828;}
+    .badge-blue{background:rgba(25,118,210,.12);color:#1565c0;}
+    .badge-grey{background:#f0f0f0;color:#777;}
+
+    /* ── Action buttons ── */
+    .btn-sm{padding:5px 12px;border-radius:6px;font-size:.75rem;font-weight:700;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;}
+    .btn-danger{background:#fdecea;color:#c62828;}
+    .btn-danger:hover{background:#c62828;color:#fff;}
+    .btn-success{background:rgba(123,191,42,.15);color:#2d6a2d;}
+    .btn-success:hover{background:#7bbf2a;color:#fff;}
+    .btn-primary{background:var(--lime);color:var(--dark);}
+    .btn-primary:hover{background:var(--orange);color:#fff;}
+
+    /* ── Empty state ── */
+    .empty{text-align:center;padding:48px 20px;color:#bbb;}
+    .empty .icon{font-size:3rem;margin-bottom:12px;}
+    .empty p{font-size:.9rem;}
+
+    /* ── Export bar ── */
+    .export-bar{padding:14px 24px;background:#f8faf8;border-top:1px solid #eee;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+    .export-bar span{font-size:.8rem;color:#888;margin-right:4px;}
+
+    /* ── Responsive ── */
+    @media(max-width:900px){
+      .sidebar{width:60px;}
+      .sidebar-logo small,.nav-item span,.sidebar-footer{display:none;}
+      .main{margin-left:60px;padding:20px 16px;}
+    }
+  </style>
+  <!-- Google Analytics Tracking Code -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4LS8WTLGCL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4LS8WTLGCL');
+  </script>
+</head>
+<body>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-text">Sevivi<span>Juice</span></div>
+      <small>Admin Dashboard</small>
+    </div>
+    <nav>
+      <a class="nav-item active" onclick="showTab('overview')" href="#">
+        <span class="icon">📊</span><span>Overview</span>
+      </a>
+      <a class="nav-item" onclick="showTab('users')" href="#">
+        <span class="icon">👥</span><span>Users</span>
+      </a>
+      <a class="nav-item" onclick="showTab('products')" href="#">
+        <span class="icon">🥤</span><span>Products</span>
+      </a>
+      <a class="nav-item" onclick="showTab('orders')" href="#">
+        <span class="icon">🛒</span><span>Orders</span>
+      </a>
+      <a class="nav-item" onclick="showTab('messages')" href="#">
+        <span class="icon">📬</span><span>Messages</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html">← Back to Site</a>
+      <a href="#" onclick="exportDB()">⬇ Export DB</a>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+
+    <!-- Page header -->
+    <div class="page-header">
+      <div>
+        <h1 id="page-title">Database Overview</h1>
+        <div class="sub" id="page-sub">All tables · Sevivi Juice</div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn-sm btn-primary" onclick="refreshAll()">🔄 Refresh</button>
+      </div>
+    </div>
+
+    <!-- ── OVERVIEW TAB ── -->
+    <div id="tab-overview" class="tab-content">
+      <div class="stats-grid" id="stats-grid"></div>
+
+      <!-- Quick table previews -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <div class="panel active">
+          <div class="panel-header"><h2>Recent Orders</h2></div>
+          <div class="panel-body"><div id="recent-orders-preview"></div></div>
+        </div>
+        <div class="panel active">
+          <div class="panel-header"><h2>Recent Messages</h2></div>
+          <div class="panel-body"><div id="recent-messages-preview"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── USERS TAB ── -->
+    <div id="tab-users" class="tab-content" style="display:none;">
+      <div class="panel active">
+        <div class="panel-header">
+          <h2>👥 Users Table <span id="users-count" style="color:#aaa;font-size:.85rem;font-weight:400;"></span></h2>
+        </div>
+        <div class="panel-body" id="users-table-wrap"></div>
+        <div class="export-bar">
+          <span>Actions:</span>
+          <button class="btn-sm btn-danger" onclick="clearTable('sevivi_users','users')">🗑 Clear All Users</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PRODUCTS TAB ── -->
+    <div id="tab-products" class="tab-content" style="display:none;">
+      <div class="panel active">
+        <div class="panel-header">
+          <h2>🥤 Products Table <span id="products-count" style="color:#aaa;font-size:.85rem;font-weight:400;"></span></h2>
+        </div>
+        <div class="panel-body" id="products-table-wrap"></div>
+        <div class="export-bar">
+          <span>Actions:</span>
+          <button class="btn-sm btn-danger" onclick="clearTable('sevivi_products','products')">🗑 Reset Products</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ORDERS TAB ── -->
+    <div id="tab-orders" class="tab-content" style="display:none;">
+      <div class="panel active">
+        <div class="panel-header">
+          <h2>🛒 Orders Table <span id="orders-count" style="color:#aaa;font-size:.85rem;font-weight:400;"></span></h2>
+          <div style="display:flex;gap:8px;">
+            <select id="order-filter" onchange="renderOrders()" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:.82rem;">
+              <option value="all">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel-body" id="orders-table-wrap"></div>
+        <div class="export-bar">
+          <span>Actions:</span>
+          <button class="btn-sm btn-danger" onclick="clearTable('sevivi_orders','orders')">🗑 Clear All Orders</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MESSAGES TAB ── -->
+    <div id="tab-messages" class="tab-content" style="display:none;">
+      <div class="panel active">
+        <div class="panel-header">
+          <h2>📬 Messages Table <span id="messages-count" style="color:#aaa;font-size:.85rem;font-weight:400;"></span></h2>
+        </div>
+        <div class="panel-body" id="messages-table-wrap"></div>
+        <div class="export-bar">
+          <span>Actions:</span>
+          <button class="btn-sm btn-danger" onclick="clearTable('sevivi_messages','messages')">🗑 Clear All Messages</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Load database -->
+  <script src="db.js"></script>
+  <script src="auth.js"></script>
+
+  <script>
+    /* ── Tab navigation ── */
+    var tabs = ['overview','users','products','orders','messages'];
+    var titles = {
+      overview: ['Database Overview','All tables · Sevivi Juice'],
+      users:    ['Users','Registered accounts'],
+      products: ['Products','Juice catalogue'],
+      orders:   ['Orders','Customer orders'],
+      messages: ['Messages','Contact form submissions'],
+    };
+
+    function showTab(name) {
+      tabs.forEach(function(t) {
+        document.getElementById('tab-' + t).style.display = t === name ? 'block' : 'none';
+        document.querySelectorAll('.nav-item').forEach(function(el, i) {
+          el.classList.toggle('active', tabs[i] === name);
+        });
+      });
+      document.getElementById('page-title').textContent = titles[name][0];
+      document.getElementById('page-sub').textContent   = titles[name][1];
+      renderTab(name);
+    }
+
+    function renderTab(name) {
+      if (name === 'overview')  renderOverview();
+      if (name === 'users')     renderUsers();
+      if (name === 'products')  renderProducts();
+      if (name === 'orders')    renderOrders();
+      if (name === 'messages')  renderMessages();
+    }
+
+    function refreshAll() { renderTab(currentTab()); }
+
+    function currentTab() {
+      for (var i = 0; i < tabs.length; i++) {
+        if (document.getElementById('tab-' + tabs[i]).style.display !== 'none') return tabs[i];
+      }
+      return 'overview';
+    }
+
+    /* ── Helpers ── */
+    function esc(str) {
+      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      var d = new Date(iso);
+      return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) +
+             ' ' + d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    }
+
+    function statusBadge(s) {
+      var map = { pending:'badge-orange', confirmed:'badge-blue', delivered:'badge-green', cancelled:'badge-red' };
+      return '<span class="badge ' + (map[s]||'badge-grey') + '">' + esc(s) + '</span>';
+    }
+
+    function emptyState(msg) {
+      return '<div class="empty"><div class="icon">📭</div><p>' + msg + '</p></div>';
+    }
+
+    /* ── OVERVIEW ── */
+    function renderOverview() {
+      var s = DBStats.summary();
+      var grid = document.getElementById('stats-grid');
+      grid.innerHTML = [
+        ['Users',         s.users,         'Registered accounts', ''],
+        ['Products',      s.products,      'In catalogue',        ''],
+        ['Total Orders',  s.orders,        'All time',            'orange'],
+        ['Pending',       s.pendingOrders, 'Awaiting action',     'red'],
+        ['Messages',      s.messages,      'Contact submissions', ''],
+        ['Unread Msgs',   s.unreadMsgs,    'Need reply',          'red'],
+        ['Revenue',       'GH₵ ' + s.revenue.toFixed(2), 'Delivered orders', 'green'],
+      ].map(function(r) {
+        return '<div class="stat-card ' + r[3] + '">' +
+               '<div class="label">' + r[0] + '</div>' +
+               '<div class="value">' + r[1] + '</div>' +
+               '<div style="font-size:.75rem;color:#bbb;margin-top:4px;">' + r[2] + '</div>' +
+               '</div>';
+      }).join('');
+
+      // Recent orders preview
+      var orders = Orders.all().slice(-5).reverse();
+      var op = document.getElementById('recent-orders-preview');
+      if (!orders.length) { op.innerHTML = emptyState('No orders yet'); return; }
+      op.innerHTML = '<table class="db-table"><thead><tr><th>Product</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>' +
+        orders.map(function(o) {
+          return '<tr><td>' + esc(o.productEmoji) + ' ' + esc(o.productName) + '</td>' +
+                 '<td>' + esc(o.customerName) + '</td>' +
+                 '<td>GH₵' + (o.totalPrice||0) + '</td>' +
+                 '<td>' + statusBadge(o.status) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+
+      // Recent messages preview
+      var msgs = Messages.all().slice(-5).reverse();
+      var mp = document.getElementById('recent-messages-preview');
+      if (!msgs.length) { mp.innerHTML = emptyState('No messages yet'); return; }
+      mp.innerHTML = '<table class="db-table"><thead><tr><th>From</th><th>Subject</th><th>Date</th><th>Read</th></tr></thead><tbody>' +
+        msgs.map(function(m) {
+          return '<tr><td>' + esc(m.name) + '</td>' +
+                 '<td>' + esc(m.subject||'—') + '</td>' +
+                 '<td style="white-space:nowrap;">' + fmtDate(m.createdAt) + '</td>' +
+                 '<td>' + (m.read ? '<span class="badge badge-green">Read</span>' : '<span class="badge badge-orange">Unread</span>') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+
+    /* ── USERS ── */
+    function renderUsers() {
+      var users = Users.all();
+      document.getElementById('users-count').textContent = '(' + users.length + ' records)';
+      var wrap = document.getElementById('users-table-wrap');
+      if (!users.length) { wrap.innerHTML = emptyState('No users registered yet'); return; }
+      wrap.innerHTML = '<table class="db-table"><thead><tr>' +
+        '<th>ID</th><th>Full Name</th><th>Username</th><th>Email</th><th>Role</th><th>Joined</th><th>Action</th>' +
+        '</tr></thead><tbody>' +
+        users.map(function(u) {
+          return '<tr>' +
+            '<td style="font-size:.72rem;color:#bbb;">' + esc(u.id) + '</td>' +
+            '<td><strong>' + esc(u.fullName) + '</strong></td>' +
+            '<td>@' + esc(u.username) + '</td>' +
+            '<td>' + esc(u.email) + '</td>' +
+            '<td><span class="badge ' + (u.role==='admin'?'badge-green':'badge-grey') + '">' + esc(u.role||'customer') + '</span></td>' +
+            '<td style="white-space:nowrap;">' + fmtDate(u.createdAt) + '</td>' +
+            '<td><button class="btn-sm btn-danger" onclick="deleteUser(\'' + u.id + '\')">Delete</button></td>' +
+            '</tr>';
+        }).join('') + '</tbody></table>';
+    }
+
+    function deleteUser(id) {
+      if (!confirm('Delete this user?')) return;
+      Users.delete(id);
+      renderUsers();
+      renderOverview();
+    }
+
+    /* ── PRODUCTS ── */
+    function renderProducts() {
+      var products = Products.all();
+      document.getElementById('products-count').textContent = '(' + products.length + ' records)';
+      var wrap = document.getElementById('products-table-wrap');
+      if (!products.length) { wrap.innerHTML = emptyState('No products found'); return; }
+      wrap.innerHTML = '<table class="db-table"><thead><tr>' +
+        '<th>ID</th><th>Product</th><th>Tags</th><th>Sizes & Prices</th><th>Badge</th><th>Available</th><th>Action</th>' +
+        '</tr></thead><tbody>' +
+        products.map(function(p) {
+          var sizes = (p.sizes||[]).map(function(s){ return s.size+' GH₵'+s.price; }).join(' · ');
+          var tags  = (p.tags||[]).map(function(t){ return '<span class="badge badge-grey">'+esc(t)+'</span>'; }).join(' ');
+          return '<tr>' +
+            '<td style="font-size:.72rem;color:#bbb;">' + esc(p.id) + '</td>' +
+            '<td><span style="font-size:1.4rem;">' + esc(p.emoji) + '</span> <strong>' + esc(p.name) + '</strong></td>' +
+            '<td>' + tags + '</td>' +
+            '<td style="font-size:.8rem;color:#666;">' + esc(sizes) + '</td>' +
+            '<td>' + (p.badge ? '<span class="badge badge-orange">'+esc(p.badge)+'</span>' : '—') + '</td>' +
+            '<td><span class="badge ' + (p.available?'badge-green':'badge-red') + '">' + (p.available?'Yes':'No') + '</span></td>' +
+            '<td style="display:flex;gap:6px;">' +
+              '<button class="btn-sm btn-success" onclick="toggleProduct(\'' + p.id + '\')">' + (p.available?'Disable':'Enable') + '</button>' +
+              '<button class="btn-sm btn-danger" onclick="deleteProduct(\'' + p.id + '\')">Delete</button>' +
+            '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+
+    function toggleProduct(id) {
+      Products.toggleAvailable(id);
+      renderProducts();
+    }
+
+    function deleteProduct(id) {
+      if (!confirm('Delete this product?')) return;
+      Products.delete(id);
+      renderProducts();
+      renderOverview();
+    }
+
+    /* ── ORDERS ── */
+    function renderOrders() {
+      var filter = document.getElementById('order-filter').value;
+      var orders = filter === 'all' ? Orders.all() : Orders.byStatus(filter);
+      orders = orders.slice().reverse();
+      document.getElementById('orders-count').textContent = '(' + orders.length + ' records)';
+      var wrap = document.getElementById('orders-table-wrap');
+      if (!orders.length) { wrap.innerHTML = emptyState('No orders found'); return; }
+      wrap.innerHTML = '<table class="db-table"><thead><tr>' +
+        '<th>ID</th><th>Product</th><th>Size</th><th>Qty</th><th>Total</th><th>Customer</th><th>City</th><th>Status</th><th>Date</th><th>Action</th>' +
+        '</tr></thead><tbody>' +
+        orders.map(function(o) {
+          return '<tr>' +
+            '<td style="font-size:.72rem;color:#bbb;">' + esc(o.id) + '</td>' +
+            '<td>' + esc(o.productEmoji||'') + ' ' + esc(o.productName) + '</td>' +
+            '<td>' + esc(o.size) + '</td>' +
+            '<td>' + esc(o.qty) + '</td>' +
+            '<td><strong>GH₵' + (o.totalPrice||0) + '</strong></td>' +
+            '<td>' + esc(o.customerName) + '<br><span style="font-size:.75rem;color:#aaa;">' + esc(o.customerPhone||'') + '</span></td>' +
+            '<td>' + esc(o.city||'—') + '</td>' +
+            '<td>' + statusBadge(o.status) + '</td>' +
+            '<td style="white-space:nowrap;font-size:.78rem;">' + fmtDate(o.createdAt) + '</td>' +
+            '<td>' +
+              '<select onchange="updateOrderStatus(\'' + o.id + '\',this.value)" style="padding:4px 6px;border:1px solid #ddd;border-radius:4px;font-size:.75rem;">' +
+              ['pending','confirmed','delivered','cancelled'].map(function(s){
+                return '<option value="'+s+'"'+(o.status===s?' selected':'')+'>'+s+'</option>';
+              }).join('') +
+              '</select>' +
+            '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+
+    function updateOrderStatus(id, status) {
+      Orders.updateStatus(id, status);
+      renderOrders();
+      renderOverview();
+    }
+
+    /* ── MESSAGES ── */
+    function renderMessages() {
+      var msgs = Messages.all().slice().reverse();
+      document.getElementById('messages-count').textContent = '(' + msgs.length + ' records)';
+      var wrap = document.getElementById('messages-table-wrap');
+      if (!msgs.length) { wrap.innerHTML = emptyState('No messages yet'); return; }
+      wrap.innerHTML = '<table class="db-table"><thead><tr>' +
+        '<th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Subject</th><th>Message</th><th>Status</th><th>Date</th><th>Action</th>' +
+        '</tr></thead><tbody>' +
+        msgs.map(function(m) {
+          return '<tr style="' + (!m.read?'background:#fffdf5;':'') + '">' +
+            '<td style="font-size:.72rem;color:#bbb;">' + esc(m.id) + '</td>' +
+            '<td><strong>' + esc(m.name) + '</strong></td>' +
+            '<td><a href="mailto:' + esc(m.email) + '" style="color:var(--green);">' + esc(m.email) + '</a></td>' +
+            '<td>' + esc(m.phone||'—') + '</td>' +
+            '<td>' + esc(m.subject||'—') + '</td>' +
+            '<td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + esc(m.message) + '">' + esc(m.message) + '</td>' +
+            '<td>' + (m.read ? '<span class="badge badge-green">Read</span>' : '<span class="badge badge-orange">Unread</span>') + '</td>' +
+            '<td style="white-space:nowrap;font-size:.78rem;">' + fmtDate(m.createdAt) + '</td>' +
+            '<td style="display:flex;gap:6px;">' +
+              (!m.read ? '<button class="btn-sm btn-success" onclick="markRead(\'' + m.id + '\')">Mark Read</button>' : '') +
+              '<button class="btn-sm btn-danger" onclick="deleteMsg(\'' + m.id + '\')">Delete</button>' +
+            '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+
+    function markRead(id) {
+      Messages.markRead(id);
+      renderMessages();
+      renderOverview();
+    }
+
+    function deleteMsg(id) {
+      if (!confirm('Delete this message?')) return;
+      Messages.delete(id);
+      renderMessages();
+      renderOverview();
+    }
+
+    /* ── Clear table ── */
+    function clearTable(key, tab) {
+      if (!confirm('Clear ALL records from this table? This cannot be undone.')) return;
+      localStorage.removeItem(key);
+      if (key === 'sevivi_products') Products.seed(); // re-seed products
+      renderTab(tab);
+      renderOverview();
+    }
+
+    /* ── Export ── */
+    function exportDB() {
+      var json = dbExport();
+      var blob = new Blob([json], { type: 'application/json' });
+      var url  = URL.createObjectURL(blob);
+      var a    = document.createElement('a');
+      a.href   = url;
+      a.download = 'sevivi_db_backup_' + new Date().toISOString().slice(0,10) + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* ── Init ── */
+    renderOverview();
+  </script>
+</body>
+</html>

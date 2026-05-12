@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | Sevivi Juice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #2d6a2d;
+      --lime: #7bbf2a;
+      --orange: #f07c1a;
+      --cream: #fdf8ee;
+      --dark: #1a1a1a;
+      --text: #3a3a2a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(10,30,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(123,191,42,0.2);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #7bbf2a;
+      letter-spacing: 1px;
+    }
+
+    .logo-text span { color: #f07c1a; }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-home {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-home:hover { color: #7bbf2a; }
+
+    .btn-logout {
+      background: transparent;
+      border: 1.5px solid #f07c1a;
+      color: #f07c1a;
+      padding: 7px 18px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-logout:hover {
+      background: #f07c1a;
+      color: #fff;
+    }
+
+    /* ── Hero banner ── */
+    .profile-hero {
+      padding-top: 70px;
+      background: linear-gradient(135deg, #0a1e0a 0%, #1a3a0a 60%, #0a1e0a 100%);
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('bg.jpeg') center/cover no-repeat;
+      opacity: 0.12;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 40px 20px;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--lime), var(--orange));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+      margin: 0 auto 16px;
+      border: 4px solid rgba(255,255,255,0.2);
+      text-transform: uppercase;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .hero-content .username-badge {
+      display: inline-block;
+      background: rgba(123,191,42,0.2);
+      border: 1px solid rgba(123,191,42,0.4);
+      color: #7bbf2a;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Main content ── */
+    .profile-main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--green);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(123,191,42,0.3);
+    }
+
+    /* ── Info cards ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+
+    .info-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      border-left: 4px solid var(--lime);
+    }
+
+    .info-card .label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 6px;
+    }
+
+    .info-card .value {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--dark);
+      word-break: break-all;
+    }
+
+    /* ── Quick links ── */
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .quick-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px 16px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-align: center;
+    }
+
+    .quick-link:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    .quick-link .icon { font-size: 2rem; }
+    .quick-link .link-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    /* ── Logout section ── */
+    .logout-section {
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logout-section p {
+      color: #666;
+      font-size: 0.92rem;
+    }
+
+    .btn-logout-lg {
+      background: #d9534f;
+      color: #fff;
+      border: none;
+      padding: 11px 28px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-logout-lg:hover { background: #b71c1c; }
+
+    /* ── Member since ── */
+    .member-since {
+      text-align: center;
+      color: #aaa;
+      font-size: 0.82rem;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 600px) {
+      .hero-content h1 { font-size: 1.5rem; }
+      .logout-section { flex-direction: column; }
+    }
+  </style>
+  <!-- Google Analytics Tracking Code -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4LS8WTLGCL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4LS8WTLGCL');
+  </script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo-wrap">
+      <span class="logo-text">Sevivi<span>Juice</span></span>
+    </a>
+    <div class="nav-right">
+      <a href="index.html" class="nav-home">Home</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="profile-hero">
+    <div class="hero-content">
+      <div class="avatar" id="avatar-initials">?</div>
+      <h1 id="hero-name">Loading…</h1>
+      <span class="username-badge" id="hero-username">@username</span>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="profile-main">
+
+    <!-- Account Info -->
+    <h2 class="section-title">Account Information</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="label">Full Name</div>
+        <div class="value" id="info-name">—</div>
+      </div>
+      <div class="info-card">
+        <div class="label">Username</div>
+        <div class="value" id="info-username">—</div>
+      </div>
+      <div class="info-card">
+        <div class="label">Email Address</div>
+        <div class="value" id="info-email">—</div>
+      </div>
+      <div class="info-card">
+        <div class="label">Member Since</div>
+        <div class="value" id="info-joined">—</div>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <h2 class="section-title">Explore</h2>
+    <div class="quick-links">
+      <a href="index.html" class="quick-link">
+        <span class="icon">🏠</span>
+        <span class="link-label">Homepage</span>
+      </a>
+      <a href="contact.html" class="quick-link">
+        <span class="icon">📬</span>
+        <span class="link-label">Contact Us</span>
+      </a>
+      <a href="index.html#menu" class="quick-link">
+        <span class="icon">🥤</span>
+        <span class="link-label">Our Juices</span>
+      </a>
+      <a href="index.html#about" class="quick-link">
+        <span class="icon">🌿</span>
+        <span class="link-label">About Us</span>
+      </a>
+      <a href="admin.html" class="quick-link">
+        <span class="icon">🗄️</span>
+        <span class="link-label">Admin DB</span>
+      </a>
+    </div>
+
+    <!-- Logout -->
+    <div class="logout-section">
+      <div>
+        <strong>Sign out of your account</strong>
+        <p>You'll be redirected to the homepage after logging out.</p>
+      </div>
+      <button class="btn-logout-lg" onclick="logout()">🚪 Logout</button>
+    </div>
+
+    <p class="member-since" id="member-since-footer"></p>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // Protect this page
+    requireAuth();
+
+    const session = getSession();
+
+    // Populate hero
+    const initials = session.fullName
+      .split(' ')
+      .map(w => w[0])
+      .slice(0, 2)
+      .join('');
+    document.getElementById('avatar-initials').textContent = initials;
+    document.getElementById('hero-name').textContent = session.fullName;
+    document.getElementById('hero-username').textContent = '@' + session.username;
+
+    // Populate info cards
+    document.getElementById('info-name').textContent = session.fullName;
+    document.getElementById('info-username').textContent = '@' + session.username;
+    document.getElementById('info-email').textContent = session.email;
+
+    // Get full user record for joined date
+    const allUsers = JSON.parse(localStorage.getItem('sevivi_users') || '[]');
+    const fullUser = allUsers.find(u => u.id === session.id);
+    if (fullUser && fullUser.createdAt) {
+      const joined = new Date(fullUser.createdAt).toLocaleDateString('en-US', {
+        year: 'numeric', month: 'long', day: 'numeric'
+      });
+      document.getElementById('info-joined').textContent = joined;
+      document.getElementById('member-since-footer').textContent = 'Member since ' + joined;
+    }
+  </script>
+</body>
+</html>
