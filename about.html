@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us | Sevivi Juice</title>
+  <meta name="description" content="Learn more about Sevivi Juice and our mission to provide the freshest, organic fruit juices in Ghana. No preservatives, just pure goodness.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
@@ -336,11 +337,16 @@
 
     /* ── Responsive ── */
     @media (max-width: 768px) {
+      .about-intro, .story-grid, .values-section, .team-section, .cta-section {
+        padding: 40px 5%;
+      }
+      #mission-grid {
+        padding-bottom: 40px !important;
+      }
       .story-grid {
         grid-template-columns: 1fr;
         gap: 36px;
       }
-
       .story-img { aspect-ratio: 16/9; }
     }
   </style>
@@ -362,7 +368,12 @@
       <span class="logo-text">Sevivi<span>Juice</span></span>
     </a>
     <nav>
-      <ul>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul id="nav-ul">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html" class="active">About</a></li>
         <li class="dropdown">
@@ -444,7 +455,7 @@
   </div>
 
   <!-- ── MISSION ── -->
-  <div class="story-grid" style="background:#fff; padding-top:0; padding-bottom:80px;">
+  <div class="story-grid" id="mission-grid" style="background:#fff; padding-top:0; padding-bottom:80px;">
     <div class="story-img">
       <img src="image2.jpeg" alt="Sevivi Juice being prepared fresh" loading="lazy">
     </div>

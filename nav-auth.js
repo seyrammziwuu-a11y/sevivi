@@ -27,6 +27,15 @@
     nav.appendChild(userLi);
 
     updateNavAuth();
+
+    // Hamburger toggle logic
+    const hamburger = document.getElementById('hamburger');
+    const navUl = document.getElementById('nav-ul');
+    if (hamburger && navUl) {
+      hamburger.addEventListener('click', function() {
+        navUl.classList.toggle('active');
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
